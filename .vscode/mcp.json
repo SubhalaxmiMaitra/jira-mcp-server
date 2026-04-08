@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "jira-mcp-server": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["src/server.py"]
+    }
+  }
+}
