@@ -44,6 +44,9 @@ Thumbs.db
 *.log
 logs/
 
+# Node
+node_modules/
+
 # Test files (optional - remove if you want to keep them)
 test_*.py
 debug_*.py
