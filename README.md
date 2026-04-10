@@ -1,100 +1,45 @@
-# Jira MCP Server
+﻿# Jira MCP Server Workspaces
 
-An MCP (Model Context Protocol) server that provides tools to interact with Jira. This repository includes both:
+This repository contains two separate MCP server workspaces:
 
-- A Python MCP server (`src/server.py`)
-- A Node.js MCP server (`src/server.js`)
+- `jira-python-mcp-server` — Python-based Jira MCP server
+- `jira-node-mcp-server` — Node.js-based Jira MCP server
 
-## Common Setup
+## Overview
 
-1. Create a `.env` file in the project root and set your Jira credentials:
-   ```env
-   JIRA_BASE_URL=https://your-domain.atlassian.net
-   JIRA_EMAIL=your-email@example.com
-   JIRA_API_TOKEN=your-api-token
-   ```
+Both workspaces use the same Jira environment variables and communicate with Jira through its REST API.
 
-2. Install dependencies for the runtime you want to use.
+## Environment
 
----
-
-## Python Setup
-
-1. Install Python dependencies:
-   ```bash
-   pip install -e .
-   ```
-
-2. Run the Python MCP server:
-   ```bash
-   python src/server.py
-   ```
-
----
-
-## Node.js Setup
-
-1. Install Node.js dependencies:
-   ```bash
-   npm install
-   ```
-
-2. Run the Node.js MCP server:
-   ```bash
-   npm start
-   ```
-
-3. Optional: run the MCP development mode if your environment supports the MCP CLI:
-   ```bash
-   npm run dev
-   ```
-
----
-
-## Helper Script
-
-Fetch issues from Jira directly with:
+Copy the shared environment example at the repository root to each workspace before running:
 
 ```bash
-node fetch_issues.js
+cp .env.example jira-python-mcp-server/.env
+cp .env.example jira-node-mcp-server/.env
 ```
 
-Fetch a single issue by key:
+Then edit the generated `.env` files in each workspace.
+
+## Open a workspace
+
+### Python workspace
 
 ```bash
-node fetch_issues.js KAN-1
+cd jira-python-mcp-server
 ```
 
----
-
-## Tools
-
-The MCP server exposes these tools:
-
-- `get_issues`: Get issues from a Jira project
-- `create_issue`: Create a new Jira issue
-- `get_issue`: Get details of a specific issue
-
----
-
-## Testing
-
-Run the Node.js test suite:
+### Node.js workspace
 
 ```bash
-npm test
+cd jira-node-mcp-server
 ```
 
-The test suite includes:
+## Documentation
 
-- `tests/jiraclient.test.js`
-- `tests/tools.test.js`
-- `tests/integration.test.js`
-- `tests/connectivity.test.js`
-- `tests/diagnostic.test.js`
+- `jira-python-mcp-server/README.md` — Python workspace instructions
+- `jira-node-mcp-server/README.md` — Node.js workspace instructions
 
----
+## Notes
 
-## Usage with MCP Clients
-
-Both the Python and Node.js servers use stdio transport and can be connected to MCP-compatible clients like Claude Desktop or other MCP hosts.
+- Root-level `.env.example` remains available for both workspaces.
+- Root `.gitignore` already covers Python and Node artifacts such as `node_modules/` and Python caches.
